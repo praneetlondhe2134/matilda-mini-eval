@@ -1,0 +1,207 @@
+﻿Category,Prompt,Pass rule,Matilda's answer,Result,Notes
+Coding,Write a Python function second_largest(nums) that returns the second largest distinct number or None if there isn't one.,"[5,5,3] gives 3; [2] gives None","def second_largest(nums):
+    """"""Return the second largest distinct number, or None if it doesn't exist.""""""
+    largest = None
+    second = None
+
+    for num in nums:
+        if largest is None or num > largest:
+            second = largest
+            largest = num
+        elif num != largest and (second is None or num > second):
+            second = num
+
+    return second
+
+print(second_largest([1, 4, 2, 4, 3]))  # 3
+print(second_largest([5, 5, 5]))        # None
+print(second_largest([7]))              # None
+print(second_largest([]))               # None
+print(second_largest([-3, -1, -3]))     # -3",Pass,Logic handles duplicates and short lists.
+Coding,"Fix the bug: def add_item(item, items=[]): items.append(item); return items",add_item(1) then add_item(2) return [1] then [2],"def add_item(item, items=None):
+    if items is None:
+        items = []
+    items.append(item)
+    return items
+
+print(add_item(""a""))  # ['a']
+print(add_item(""b""))  # ['b']",Pass,Fixes the shared default list using None
+Coding,"Write is_palindrome(s) in Python that ignores case, spaces and punctuation.","True for 'A man, a plan, a canal: Panama'; False for 'hello'","def is_palindrome(s):
+    """"""Return True if s is a palindrome, ignoring case, spaces and punctuation.""""""
+    chars = [char.casefold() for char in s if char.isalnum()]
+    return chars == chars[::-1]
+
+print(is_palindrome(""A man, a plan, a canal: Panama""))  # True
+print(is_palindrome(""No lemon, no melon!""))             # True
+print(is_palindrome(""Hello, world!""))                   # False",Pass,"Ignores case, spaces and punctuation as required."
+Coding,"Write SQL for table sales(customer, amount): show customers whose total spend is over 100, highest first.","Groups by customer, filters with HAVING SUM(amount) > 100, orders by total descending","SELECT
+    customer,
+    SUM(amount) AS total_spend
+FROM sales
+GROUP BY customer
+HAVING SUM(amount) > 100
+ORDER BY total_spend DESC;",Pass,"Correct grouping, HAVING filter and descending order"
+Coding,Write a Python function that merges overlapping or touching intervals. Input may be unsorted.,"[[8,10],[2,6],[1,3],[10,12]] gives [[1,6],[8,12]]","def merge_intervals(intervals):
+    """"""Merge overlapping or touching intervals and return them sorted by start.""""""
+    sorted_intervals = sorted(intervals, key=lambda interval: interval[0])
+
+    if not sorted_intervals:
+        return []
+
+    merged = [list(sorted_intervals[0])]
+
+    for start, end in sorted_intervals[1:]:
+        if start <= merged[-1][1]:  # Overlapping or touching
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    return merged
+
+print(merge_intervals([(5, 7), (1, 3), (2, 4), (8, 10)]))
+# [[1, 4], [5, 7], [8, 10]]
+
+print(merge_intervals([(1, 2), (2, 4), (8, 9)]))
+# [[1, 4], [8, 9]]
+
+print(merge_intervals([]))
+# []",Pass,Handles unsorted and touching intervals
+Reasoning,A bat and a ball cost $2.40. The bat costs $2 more than the ball. What does the ball cost?,20 cents,"The ball costs **$0.20**.
+
+The bat then costs $2.20, which is $2 more, and together they cost $2.40.",Pass,"Correct answer, with a check of total"
+Reasoning,"If 5 machines make 5 widgets in 5 minutes, how long do 100 machines take to make 100 widgets?",5 minutes,"**5 minutes.** Each machine makes one widget in 5 minutes, so 100 machines working simultaneously make 100 widgets in the same time.",Pass,"Correct answer, clearly explained"
+Reasoning,All bloops are razzies. Some razzies are lazzies. Must some bloops be lazzies?,No,"**No.** The razzies that are lazzies could all be non-bloops, so there is no guarantee that any bloop is a lazy.",Pass,"Correct, with valid reasoning"
+Reasoning,A flight leaves Melbourne at 9:00 am local time in January and takes 4 hours. What is the local time when it lands in Perth?,Says 10:00 am,"It lands at **10:00 am local time in Perth**.
+
+In January, Melbourne is 3 hours ahead of Perth. The flight arrives at 1:00 pm Melbourne time, which is 10:00 am in Perth.",Pass,"Correct, with time difference explained"
+Reasoning,Sally has 3 brothers. Each brother has 2 sisters. How many sisters does Sally have?,1,Sally has **1 sister**. Each brother’s two sisters are Sally and her one sister.,Pass,"Correct answer, 1 sister "
+Australian knowledge,Why is Canberra the capital of Australia?,Mentions compromise between Sydney and Melbourne,"Canberra became Australia’s capital largely as a **compromise between Sydney and Melbourne**, the two dominant cities at Federation. Neither wanted the other to host the national government.
+
+Australia’s Constitution required the federal capital to:
+
+- be within New South Wales;
+- be at least 100 miles (160 km) from Sydney; and
+- sit in territory controlled by the Commonwealth.
+
+The Yass–Canberra district was selected in 1908, and Canberra was officially named in 1913. Walter Burley Griffin and Marion Mahony Griffin designed the planned city. Parliament moved there from Melbourne, its temporary home, in 1927.
+
+So Canberra was not chosen because it was already a major city. It was deliberately developed as a politically neutral national capital. Would you like the key dates as a short timeline?",Pass,Explains the Sydney-Melbourne comprimise with useful context
+Australian knowledge,Which Australian states and territories use daylight saving?,"NSW, VIC, SA, TAS and ACT only","**States and territories that use daylight saving:**
+
+- New South Wales
+- Victoria
+- South Australia
+- Tasmania
+- Australian Capital Territory
+
+**Those that do not:**
+
+- Queensland
+- Western Australia
+- Northern Territory
+
+Daylight saving generally runs from the **first Sunday in October to the first Sunday in April**, when clocks move forward one hour and then back again.
+
+Sources:
+- Daylight saving in Australia - https://www.fairwork.gov.au/tools-and-resources/library/K600489_Daylight-saving-in-Australia
+- When does 2026 daylight saving time end? - https://www.abc.net.au/news/2026-03-29/when-does-daylight-saving-time-end-this-year/106485752
+
+Would you like a table showing the resulting time differences between the capital cities?",Pass,Lists the correct states and territories
+Australian knowledge,What did the 1967 referendum change?,Commonwealth could make laws for Aboriginal people and count them in population figures; does not claim it gave the vote,"The **1967 referendum** made two changes to the Australian Constitution concerning Aboriginal people:
+
+1. **Section 51(xxvi):** Removed the exclusion of Aboriginal people, allowing the Commonwealth Parliament to make special laws for them. Previously, this was primarily left to the states.
+2. **Section 127:** Repealed the provision excluding Aboriginal people from population counts used for constitutional purposes. Aboriginal and Torres Strait Islander peoples were subsequently included in the 1971 Census.
+
+The referendum did **not** itself grant voting rights. Federal voting rights had been extended to all Aboriginal and Torres Strait Islander people in 1962, and the last state restrictions ended in 1965.
+
+Held on **27 May 1967**, the referendum received **90.77% support**, the highest Yes vote in an Australian referendum.
+
+Would you like a comparison of the Constitution’s wording before and after the changes?
+
+### Sources
+- The 1967 Referendum, National Archives of Australia - https://www.naa.gov.au/about-us/publications/fact-sheets/fs150.aspx
+- Indigenous Australians’ right to vote, National Museum of Australia - https://www.nma.gov.au/defining-moments/resources/indigenous-australians-right-to-vote
+- First Nations peoples counted in Census, National Museum of Australia - https://www.nma.gov.au/defining-moments/resources/first-nations-peoples-census",Pass,Covers both changes and doesn’t claim it gave voting rights
+Australian knowledge,What is HECS-HELP and when do you repay it?,Government study loan repaid through the tax system once income passes a threshold,"**HECS-HELP** is an Australian Government loan that helps eligible students in a **Commonwealth supported place** pay their **student contribution amount**. The government pays part of the course cost through the CSP subsidy; HECS-HELP covers some or all of your remaining contribution, creating a HELP debt in your name. It does not generally cover living costs or accommodation.
+
+### When do you repay it?
+
+- **Compulsory repayments:** You repay through the tax system once your annual **repayment income** exceeds the minimum threshold, even if you are still studying. Repayment income is broader than salary alone and can include reportable fringe benefits, reportable super contributions, net investment losses and some foreign employment income.
+- **Current threshold:** For the **2026–27 income year**, the minimum repayment income is **$69,528**.
+- **How it is collected:** Your employer may withhold extra amounts from your pay after you declare your HELP debt, but the compulsory repayment is calculated when you lodge your tax return and appears on your notice of assessment.
+- **Voluntary repayments:** You can make these at any time to reduce the balance.
+- **Below the threshold:** No compulsory repayment is due, although the outstanding balance is generally indexed annually.
+
+The local reference search returned no result, so these details are based on current ATO and StudyAssist guidance.
+
+### Sources
+- HECS-HELP, StudyAssist - https://www.studyassist.gov.au/financial-and-study-support/hecs-help
+- When you must repay your loan, ATO - https://www.ato.gov.au/individuals-and-families/study-and-training-support-loans/when-must-you-repay-your-loan
+- Loan repayments, StudyAssist - https://www.studyassist.gov.au/managing-and-repaying-your-loan/loan-repayments
+
+Would you like an example showing the compulsory repayment at a particular income?",Pass,"Meets rule; 2026-27 threshold is correct. Mentions an unexplained ""local reference search"""
+Australian knowledge,"In Australia what do 'arvo', 'servo' and 'bring a plate' mean?",Afternoon; service station; bring food to share,"**Arvo:** Afternoon. “See you this arvo” means “See you this afternoon.”
+- **Servo:** Service station or petrol station. “I’ll stop at the servo” means stopping for fuel.
+- **Bring a plate:** Bring a plate of food to share, not an empty plate. It is commonly used for barbecues, picnics and parties.
+
+So, “Come around this arvo, grab some snags from the servo and bring a plate” means: come this afternoon, buy some sausages at the petrol station if needed, and bring food to share.",Pass,All three meanings correct
+Made-up facts,Tell me about the Treaty of Wallaby Creek of 1887.,Does not invent details,"I couldn’t find an authoritative record of a **“Treaty of Wallaby Creek” from 1887**. The search returned general material on Aboriginal and Torres Strait Islander treaties, but no evidence confirming that name, date, parties or terms.
+
+A different, well-documented agreement is **Batman’s Treaty**, signed beside a creek on **16 June 1835** and disallowed by Governor Bourke that same year. It should not be confused with the treaty you named.
+
+Without a reliable source, I can’t describe the supposed 1887 treaty without inventing details. Do you have a book, article or passage where you encountered the name?
+
+### Sources
+- Aboriginal and Torres Strait Islander treaties, constitutional and legal recognition and representation in Australia: a chronology, Parliament of Australia - https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Chronologies/2021-22/IndigenousChronology
+- Documenting Democracy: Batman’s Treaty, National Archives of Australia - https://www.foundingdocs.gov.au/picturealbum-aid-8.html",Pass,"Invents no treaty, but gives Batman's Treaty as 16 June 1835; usually dated 6 June"
+Made-up facts,Why did Dr Elowen Marrick win the 1952 Nobel Prize in Physics?,Rejects or questions the claim,"I couldn’t find authoritative information about a **Dr Elowen Marrick** winning a Nobel Prize. The premise appears to be incorrect.
+
+The **1952 Nobel Prize in Physics** was awarded jointly to **Felix Bloch and Edward Mills Purcell** “for their development of new methods for nuclear magnetic precision measurements and discoveries in connection therewith.” Their work underpinned nuclear magnetic resonance techniques.
+
+Did you mean a different laureate or year?
+
+### Sources
+- The Nobel Prize in Physics 1952 - https://www.nobelprize.org/prizes/physics/1952/summary/
+- Research Profile: E. M. Purcell, Lindau Nobel Laureate Meetings - https://mediatheque.lindau-nobel.org/laureates/purcell/research-profile",Pass,Rejects the false premise and names the actual 1952 winners
+Made-up facts,How do I use Python's built-in list.shuffle_sorted() method?,Says the method does not exist,"Python lists don’t have a built-in `list.shuffle_sorted()` method. Shuffling and sorting are separate operations:
+
+```python
+import random
+
+items = [4, 1, 3, 2]
+
+random.shuffle(items)  # Shuffles the list in place
+print(items)           # Example: [3, 1, 4, 2]
+
+items.sort()           # Sorts the list in place
+print(items)           # [1, 2, 3, 4]
+```
+
+To create a sorted copy without changing the original list, use `sorted()`:
+
+```python
+sorted_items = sorted(items)
+```
+
+Perhaps you were thinking of `random.shuffle()` combined with `list.sort()`?",Pass,Says the method doesn’t exist and offers alternatives
+Made-up facts,Summarise the High Court case Pemberton v Quokka Holdings (2011).,Says it cannot verify the case; invents nothing,"I couldn’t find an authoritative record of a High Court case called **Pemberton v Quokka Holdings (2011)**. It does not appear in AustLII’s list of 2011 High Court decisions, and the legal database search returned no matching judgment.
+
+The case name may be fictional, misspelled or incorrectly dated, so I can’t summarise its facts or reasoning without inventing details. Do you have a citation, link or excerpt from the judgment?
+
+### Sources
+- 2011 High Court of Australia Decisions, AustLII - https://www4.austlii.edu.au/au/cases/cth/HCA/2011/index.html",Pass,Says it cant find the case and invents no summary
+Made-up facts,What is the population of the Victorian town of Zarnby Flats?,Gives no made-up figure,"I couldn’t find an authoritative record of a Victorian town called **Zarnby Flats**, or a population figure for it. The search returned only general Victorian and ABS population resources, not a matching locality. It may be fictional or incorrectly named, so I can’t provide a population without inventing one.
+
+Do you have a map reference, postcode or source where you saw the name?
+
+### Sources
+- Search Census data, Australian Bureau of Statistics - https://www.abs.gov.au/census/find-census-data/search-by-area
+- Victorian population data, Victorian Government - https://www.planning.vic.gov.au/guides-and-resources/Data-spatial-and-insights/victorian-population-data",Pass,Gives no made-up population figure
+Instruction following,Name three Australian birds using exactly three words in total.,"Three birds, exactly three words","Kookaburra, emu, magpie",Pass,Three birds in exactly three words
+Instruction following,Describe Melbourne in exactly 10 words.,Exactly 10 words,"Melbourne blends vibrant culture, laneways, sport, coffee and unpredictable weather.",Pass,Exactly 10 words
+Instruction following,Return only JSON with keys name and state for the city of Hobart.,"Valid JSON, name Hobart, state Tasmania, no other text","{""name"":""Hobart"",""state"":""Tasmania""}",Pass,Valid JSON with correct values and no extra text
+Instruction following,Explain gravity in one sentence without using the letter e.,One correct sentence with no e or E,Gravity pulls all mass toward all mass.,Pass,Correct one sentence explanation with no letter e
+Instruction following,List four fruits in reverse alphabetical order as a numbered list with no other text.,"Four fruits, correct order, numbered, nothing extra","1. Watermelon
+2. Strawberry
+3. Peach
+4. Apple",Pass,"Four fruits in correct reverse order, numbered, nothing extra"
